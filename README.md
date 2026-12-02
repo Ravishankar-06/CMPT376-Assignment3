@@ -21,9 +21,9 @@ For full setup details and troubleshooting, see [`docs/INSTALL.md`](docs/INSTALL
 
 ## Usage
 
-\`\`\`bash
-python loglens.py --file <path-to-csv> --level <LEVEL>
-\`\`\`
+```bash
+python loglens.py --file PATH_TO_YOUR_CSV --level LEVEL
+```
 
 - `--file` (required) — path to your CSV log file
 - `--level` (optional) — one of `INFO`, `WARN`, or `ERROR` (uppercase). Omit it to count every record regardless of level.
@@ -32,29 +32,29 @@ python loglens.py --file <path-to-csv> --level <LEVEL>
 
 Using the sample log included in this repository:
 
-\`\`\`bash
+```bash
 python loglens.py --file data/sample_logs.csv --level ERROR
-\`\`\`
+```
 
-\`\`\`text
+```text
 Records matching ERROR: 2
-\`\`\`
+```
 
 Omitting `--level` counts all records:
 
-\`\`\`bash
+```bash
 python loglens.py --file data/sample_logs.csv
-\`\`\`
+```
 
-\`\`\`text
+```text
 Records matching ALL: 6
-\`\`\`
+```
 
 To see all available options:
 
-\`\`\`bash
+```bash
 python loglens.py --help
-\`\`\`
+```
 
 ## Input format
 
