@@ -1,27 +1,71 @@
-# LogLens - find all your log problems fast
+# LogLens
 
-LogLens is a really simple program that tells you what's happening in your logs. It is useful for developers, IT staff, customers, and anybody who has a computer. You don't really need to know anything about log files to get started. It finds problems in your files, so you can use it to make decisions about your system. Your data is always 100% secure.
+LogLens is a command-line tool that counts records by severity level in a CSV log file. It is built for developers, IT staff, and anyone who needs a quick count of `INFO`, `WARN`, or `ERROR` entries without opening the file in a spreadsheet.
 
-## Requirements and things
+LogLens runs entirely on your own computer. It **reads** your CSV file but never repairs, rewrites, or modifies it, and it never transmits, uploads, or stores your data anywhere else. It does not diagnose the cause of system failures — it only counts records.
 
-You need Python. Most computers already have it, and version 3.6 or later should be good enough. It works on Windows, Mac, and Linux. Other than that, there is not much to know.
+## Requirements
 
-## Get started
+- Python **3.10 or newer**
+- No other installation needed — LogLens uses only the Python standard library (no `pip install`, no third-party packages)
 
-First, get the project files from GitHub. Then install the program using `pip install log-lens` and run it by typing `loglens`. If you can't make it work, see docs/INSTALL.md. You probably won't need those instructions.
+> On some systems the Python launcher is `python3` or `py` instead of `python`. If a command below doesn't run, try that instead.
 
-## Using the program
+## Getting started
 
-Run the following command after you have found the correct folder:
+1. Download or clone this repository.
+2. Open a terminal and navigate to the repository root — the folder that contains `loglens.py`. All commands below must be run from there.
+3. Make sure your log file is a CSV with these exact column headers: `timestamp`, `level`, `message`.
 
-`loglens --input mylog.csv --severity error`
+For full setup details and troubleshooting, see [`docs/INSTALL.md`](docs/INSTALL.md).
 
-The software scans your log, fixes mistakes, and shows you what went wrong. You will see a number once it is finished. You can also run it on real production files without worrying about any side effects.
+## Usage
+
+\`\`\`bash
+python loglens.py --file <path-to-csv> --level <LEVEL>
+\`\`\`
+
+- `--file` (required) — path to your CSV log file
+- `--level` (optional) — one of `INFO`, `WARN`, or `ERROR` (uppercase). Omit it to count every record regardless of level.
+
+### Example
+
+Using the sample log included in this repository:
+
+\`\`\`bash
+python loglens.py --file data/sample_logs.csv --level ERROR
+\`\`\`
+
+\`\`\`text
+Records matching ERROR: 2
+\`\`\`
+
+Omitting `--level` counts all records:
+
+\`\`\`bash
+python loglens.py --file data/sample_logs.csv
+\`\`\`
+
+\`\`\`text
+Records matching ALL: 6
+\`\`\`
+
+To see all available options:
+
+\`\`\`bash
+python loglens.py --help
+\`\`\`
 
 ## Input format
 
-The input should be a CSV file. Log files tend to have fields describing the time and what happened, but LogLens is flexible and will work with whatever columns your monitoring system uses. A small example is included somewhere in this repository.
+LogLens expects a CSV file with exactly these column headers: `timestamp`, `level`, and `message`. The `level` column must use one of the uppercase values `INFO`, `WARN`, or `ERROR`. A working example is included at [`data/sample_logs.csv`](data/sample_logs.csv).
 
-## Questions
+## Getting help
 
-If something doesn't work, just contact the developers or create an issue. Make sure you describe the problem so somebody can help. This is a basic tool, so the instructions should be pretty obvious.
+If something isn't working, see the troubleshooting section in [`docs/INSTALL.md`](docs/INSTALL.md) first. If that doesn't resolve it, open an issue and describe:
+
+- the exact command you ran
+- the full error message
+- your Python version (`python --version`)
+
+**Do not paste your original log file into a public issue.** Log files can contain sensitive information. Instead, describe the problem or include a short, sanitized example that reproduces it.
